@@ -10,6 +10,14 @@ The core POS system is fully functional with order management, inventory trackin
 
 ### Priority: High
 
+- [ ] **Offline Mode**
+  - Service worker for POS
+  - Local order queue
+  - IndexedDB for menu/inventory cache
+  - Background sync when reconnected
+  - Visual indicator for offline/online status
+  - Queue orders locally, push to server on reconnect
+
 - [ ] **Multi-location Support**
   - Store-level configuration
   - Cross-location inventory transfer
@@ -27,11 +35,6 @@ The core POS system is fully functional with order management, inventory trackin
   - Customer profiles with order history
 
 ### Priority: Medium
-
-- [ ] **Offline Mode**
-  - Service worker for POS
-  - Local order queue
-  - Sync when reconnected
 
 - [ ] **Receipt Customization**
   - Custom receipt templates
