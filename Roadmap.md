@@ -36,10 +36,11 @@ The core POS system is fully functional with order management, inventory trackin
 
 ### Priority: Medium
 
-- [ ] **Receipt Customization**
-  - Custom receipt templates
-  - Logo upload
-  - Receipt preview before printing
+- [x] **Receipt Customization** ✅ v2.0.0
+  - Custom receipt templates (paper size 57/58/80mm, store header, BIR info, customer copy)
+  - Logo upload (company logo stored as base64, shown on login screen + receipts)
+  - Receipt preview before printing (ReceiptPreview.tsx)
+  - Additional: QR code, WiFi info, print via browser/bluetooth, print copies
 
 ---
 
