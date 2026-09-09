@@ -10,7 +10,7 @@ The core POS system is fully functional with order management, inventory trackin
 
 ### Priority: High
 
-- [ ] **Offline Mode**
+- [x] **Offline Mode** ✅ v2.1.0
   - Service worker for POS
   - Local order queue
   - IndexedDB for menu/inventory cache
@@ -140,6 +140,11 @@ The core POS system is fully functional with order management, inventory trackin
 ---
 
 ## Completed Milestones
+
+### v2.1.0 (September 2026)
+- [x] Offline Mode (menu/inventory IndexedDB caching)
+- [x] Timezone fix (all timestamps display in Asia/Manila UTC+8)
+- [x] Receipt 57mm alignment fix (adaptive column widths)
 
 ### v2.0.0 (September 2026)
 - [x] Core POS functionality
