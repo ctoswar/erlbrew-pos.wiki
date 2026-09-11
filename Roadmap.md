@@ -23,7 +23,7 @@ The core POS system is fully functional with order management, inventory trackin
   - Cross-location inventory transfer
   - Consolidated reporting
 
-- [ ] **Advanced Reporting**
+- [x] **Advanced Reporting** ✅ v2.2.0
   - Date range custom reports
   - Export to PDF/Excel
   - Staff performance metrics
@@ -141,6 +141,9 @@ The core POS system is fully functional with order management, inventory trackin
 ---
 
 ## Completed Milestones
+
+### v2.2.0 (September 2026)
+- [x] Advanced Reporting (PDF/Excel export, staff metrics, inventory turnover)
 
 ### v2.1.0 (September 2026)
 - [x] Offline Mode (menu/inventory IndexedDB caching)
