@@ -18,10 +18,13 @@ The core POS system is fully functional with order management, inventory trackin
   - Visual indicator for offline/online status
   - Queue orders locally, push to server on reconnect
 
-- [ ] **Multi-location Support**
-  - Store-level configuration
-  - Cross-location inventory transfer
-  - Consolidated reporting
+- [x] **Multi-location Support** ✅ v2.3.0
+  - Store-level configuration (locations table, location_id on 7 tables)
+  - Cross-location inventory transfer (5-state workflow: pending → approved → in_transit → received/cancelled)
+  - Consolidated reporting (per-location filtering via LocationContext)
+  - Location selector in admin header
+  - Admin Locations tab (CRUD)
+  - Admin Transfers tab (request/approve/ship/receive/cancel)
 
 - [x] **Advanced Reporting** ✅ v2.2.0
   - Date range custom reports
@@ -141,6 +144,9 @@ The core POS system is fully functional with order management, inventory trackin
 ---
 
 ## Completed Milestones
+
+### v2.3.0 (September 2026)
+- [x] Multi-location support (locations, transfers, per-location filtering)
 
 ### v2.2.0 (September 2026)
 - [x] Advanced Reporting (PDF/Excel export, staff metrics, inventory turnover)
