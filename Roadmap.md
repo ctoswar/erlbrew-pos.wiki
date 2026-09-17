@@ -1,8 +1,8 @@
 # Roadmap
 
-## Current Status: v2.0.0 (Production Ready)
+## Current Status: v2.4.0 (Production Ready)
 
-The core POS system is fully functional with order management, inventory tracking, staff scheduling, and reporting.
+The core POS system is fully functional with order management, inventory tracking, staff scheduling, reporting, and customer loyalty program.
 
 ---
 
@@ -32,10 +32,13 @@ The core POS system is fully functional with order management, inventory trackin
   - Staff performance metrics
   - Inventory turnover analysis
 
-- [ ] **Customer Loyalty Program**
-  - Points accumulation
-  - Reward redemption
-  - Customer profiles with order history
+- [x] **Customer Loyalty Program** ✅ v2.4.0
+  - Points accumulation (₱1 = 1 point, auto-award on order completion)
+  - Reward redemption (catalog CRUD, points deduction, redemption history)
+  - Customer profiles with order history (stats, recent orders, pull-to-refresh)
+  - Customer auth (register/login via POS API, JWT tokens)
+  - Menu sync (POS → Flutter app)
+  - Tier system (Bronze → Silver → Gold → Platinum)
 
 ### Priority: Medium
 
@@ -144,6 +147,12 @@ The core POS system is fully functional with order management, inventory trackin
 ---
 
 ## Completed Milestones
+
+### v2.4.0 (September 2026)
+- [x] Customer Loyalty Program (Phase 1-4)
+  - Backend: customer auth, menu sync, points accumulation, rewards CRUD, order history
+  - Flutter: PosApiService, login/signup, rewards screen, profile with stats
+  - Database: customers loyalty columns, loyalty_rewards, loyalty_points_log, loyalty_redemptions tables
 
 ### v2.3.0 (September 2026)
 - [x] Multi-location support (locations, transfers, per-location filtering)
