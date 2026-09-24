@@ -54,26 +54,28 @@ The core POS system is fully functional with order management, inventory trackin
 
 ### Payment Gateways
 
-- [ ] **PayMongo Integration**
-  - Card payments (Visa/Mastercard)
-  - GCash direct
-  - Maya direct
+- [x] **PayMongo Integration** ✅ (issue #127)
+  - Card payments (Visa/Mastercard) — hosted Checkout: customer scans QR / opens link, webhook confirms payment
+  - GCash and Maya as payment methods inside PayMongo Checkout (QRPh too)
+  - Credentials + enable toggle in Admin → Settings → Integrations (env var or encrypted DB setting)
 
-- [ ] **Square Integration**
+- [ ] **Square Integration** _(out of scope — Philippines market)_
   - Terminal API
   - Inventory sync
 
 ### Delivery Platforms
 
-- [ ] **GrabFood Integration**
-  - Menu sync
-  - Order push
-  - Status updates
+- [x] **GrabFood Integration** ✅ (issue #127)
+  - Menu sync — menu export payload from Settings → Integrations (`GET /api/integrations/grab/menu`)
+  - Order push — inbound webhook auto-accepts into kitchen (idempotent, inventory deducted)
+  - Status updates — pushed to platform whenever staff advances the order
+  - Mock-first: outbound calls stay in mock mode until partner credentials are configured
 
-- [ ] **FoodPanda Integration**
-  - Menu sync
-  - Order push
-  - Status updates
+- [x] **FoodPanda Integration** ✅ (issue #127)
+  - Menu sync — menu export payload from Settings → Integrations (`GET /api/integrations/foodpanda/menu`)
+  - Order push — inbound webhook auto-accepts into kitchen (idempotent, inventory deducted)
+  - Status updates — pushed to platform whenever staff advances the order
+  - Mock-first: outbound calls stay in mock mode until partner credentials are configured
 
 ### Accounting
 
