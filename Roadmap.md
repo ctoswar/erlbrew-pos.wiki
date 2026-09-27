@@ -50,7 +50,7 @@ The core POS system is fully functional with order management, inventory trackin
 
 ---
 
-## Phase 2: Integrations (Q1 2027)
+## Phase 2: Integrations (Q1 2027) ✅ complete
 
 ### Payment Gateways
 
@@ -59,9 +59,9 @@ The core POS system is fully functional with order management, inventory trackin
   - GCash and Maya as payment methods inside PayMongo Checkout (QRPh too)
   - Credentials + enable toggle in Admin → Settings → Integrations (env var or encrypted DB setting)
 
-- [ ] **Square Integration** _(out of scope — Philippines market)_
-  - Terminal API
-  - Inventory sync
+- [x] **Square Integration** ✅ _(closed — out of scope for the Philippines market)_
+  - Terminal API — decided not to build; no Square terminal availability in PH, PayMongo covers card payments
+  - Inventory sync — n/a, covered by the built-in inventory system
 
 ### Delivery Platforms
 
@@ -151,6 +151,14 @@ The core POS system is fully functional with order management, inventory trackin
 ---
 
 ## Completed Milestones
+
+### Phase 2 Integrations (September 2026)
+- [x] PayMongo payment gateway — hosted Checkout (QR/link), GCash/Maya, webhook confirmation (issue #127)
+- [x] GrabFood delivery integration — menu export, inbound order webhook, status push (issue #127)
+- [x] FoodPanda delivery integration — menu export, inbound order webhook, status push (issue #127)
+- [x] QuickBooks accounting — daily summary invoice sync + supplier-invoice Bills
+- [x] Xero accounting — daily summary invoice sync + bank reconciliation (issue #156, PR #157)
+- [x] Square — closed as out of scope (Philippines market)
 
 ### v2.4.0 (September 2026)
 - [x] Customer Loyalty Program (Phase 1-4)
