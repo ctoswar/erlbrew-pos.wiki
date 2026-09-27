@@ -265,6 +265,56 @@ Get recent Z-Reports (requires auth).
 
 ---
 
+## Accounting
+
+QuickBooks and Xero share the same routes under `/accounting/:provider`, where `:provider` is `quickbooks` or `xero`. Everything below requires an admin token except the OAuth callback.
+
+### GET /accounting/:provider/status
+
+Connection and capability state (requires admin). Returns `connected`, `mode` (`live` | `mock`), `clientIdConfigured`, and `features` — `['invoice','bill']` for QuickBooks, `['invoice','reconcile']` for Xero.
+
+### GET /accounting/:provider/connect
+
+Returns the OAuth authorize URL (requires admin): `{ url, redirectUri, environment }`. The landing route `/accounting/:provider/callback` is public and state-validated.
+
+### POST /accounting/:provider/sync
+
+Push sales or expenses to the provider (requires admin).
+
+**Body:**
+- `kind` - `invoice` (daily sales summary) or `bill` (supplier invoices → Bills)
+- `start` / `end` - Date range (`YYYY-MM-DD`)
+- `dryRun` - Build and return payloads without sending them
+
+Already-synced periods are skipped, so re-running a range never duplicates.
+
+### POST /accounting/xero/reconcile
+
+Bank reconciliation (requires admin). Xero only — QuickBooks returns 404. Matches recorded cash/card drawer transactions against a bank statement feed.
+
+**Body:**
+- `start` / `end` - Date range (`YYYY-MM-DD`)
+- `dryRun` - Compare without writing anything
+
+**Response:** `matched`, `unmatched`, `variance`, and per-line `results` explaining each match decision.
+
+### GET /accounting/:provider/sync-log
+
+Recent sync and reconciliation attempts (requires admin).
+
+**Query Parameters:**
+- `limit` - Number of rows (default 20)
+
+### POST /accounting/:provider/disconnect
+
+Delete stored OAuth tokens (requires admin).
+
+### POST /accounting/:provider/test
+
+Probe the connection (requires admin). Live query when connected, otherwise an explicit mock result — never a network call.
+
+---
+
 ## Error Responses
 
 All errors follow this format:

@@ -79,13 +79,15 @@ The core POS system is fully functional with order management, inventory trackin
 
 ### Accounting
 
-- [ ] **QuickBooks Integration**
-  - Invoice sync
-  - Expense tracking
+- [x] **QuickBooks Integration** ✅
+  - Invoice sync — one summary invoice per day from orders (`DocNumber = ERL-YYYYMMDD`), auto-pushed after each Z-Report
+  - Expense tracking — supplier invoices → QuickBooks Bills
+  - Ready for Intuit credentials — dry-run payloads can be reviewed before connecting
 
-- [ ] **Xero Integration**
-  - Invoice sync
-  - Bank reconciliation
+- [x] **Xero Integration** ✅ (issue #156, PR #157)
+  - Invoice sync — one summary invoice per day from orders, auto-pushed after each Z-Report
+  - Bank reconciliation — matches recorded cash/card drawer transactions against a bank statement feed (`POST /api/accounting/xero/reconcile`)
+  - Mock-first: no network call leaves the app until credentials are configured
 
 ---
 
